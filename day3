@@ -1,0 +1,107 @@
+Question 1:
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int longest = 0;
+        int n = nums.length;
+        for(int i = 0; i < n; i++){
+            int current = nums[i];
+            int length = 1;
+
+            while(true) {
+                boolean found = false;
+                for(int j = 0; j < n; j++) {
+                    if(nums[j] == current + 1){
+                        found = true;
+                        break;
+                    }
+                }
+                if(found){
+                    current++;
+                    length++;
+                }else {
+                    break;
+                }
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
+brute force
+tc O(n^3) o(1)
+
+  class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        Arrays.sort(nums);
+        int length = 1;
+        int longest = 1;
+        for(int i = 1; i < n; i++) {
+            if(nums[i] == nums[i - 1]){
+                continue;
+            }
+            if(nums[i] == nums[i - 1] + 1){
+                length++;
+            }else {
+                length = 1;
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
+Better
+tc o(nlogn) sc o(1)
+
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        Set<Integer> set = new HashSet<>();
+        int longest = 0;
+        for (int i = 0; i < n; i++) {
+            set.add(nums[i]);
+        }
+        for (int current : set) {
+            if (!set.contains(current - 1)) {
+                int correctNumber = current;
+                int length = 1;
+
+                while (set.contains(correctNumber + 1)) {
+                    correctNumber = correctNumber + 1;
+                    length++;
+
+                }
+                longest = Math.max(longest, length);
+            }
+        }
+        return longest;
+    }
+}
+Optimal
+  tc o(n) sc o(n)
+
+  Question 2.
+  class Solution {
+    public int trap(int[] height) {
+        int n = height.length;
+        int[] prefix = new int[n];
+        int[] suffix = new int[n];
+
+        prefix[0] = height[0];
+
+        for (int i = 1; i < n; i++) {
+            prefix[i] = Math.max(height[i], prefix[i - 1]);
+        }
+        suffix[n - 1] = height[n - 1];
+
+        for (int i = n - 2; i >= 0; i--) {
+            suffix[i] = Math.max(height[i], suffix[i + 1]);
+        }
+        int waterlogged = 0;
+        for (int i = 0; i < n; i++) {
+            waterlogged += Math.min(prefix[i], suffix[i]) - height[i];
+        }
+        return waterlogged;
+    }
+}
+tc o(n) sc o(n)
