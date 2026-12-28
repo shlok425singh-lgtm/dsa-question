@@ -119,3 +119,110 @@ class Solution {
 
 Time - O(N)
 Space - O(N)
+
+
+STRINGS 
+Question - 3
+Valid Anagram 
+LeetCode 242 
+Using sorting 
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        char[] arr1 = s.toCharArray();
+        char[] arr2 = t.toCharArray();
+
+        Arrays.sort(arr1);
+        Arrays.sort(arr2);
+
+        if(Arrays.equals(arr1, arr2)){
+            return true;
+        }
+        return false;
+    }
+}
+
+Time - O(NLogN)
+Space - O(N)
+
+ Optimal 
+Using Freq Array
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int[] freq = new int[26];
+        if(s.length() != t.length()){
+            return false;
+        }
+        for(int i = 0; i < s.length(); i++){
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+        for(int i = 0; i < freq.length; i++){
+            if(freq[i] != 0){
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+Time - O(N)
+Space - O(1)
+
+Question - 4
+Rotate String 
+LeetCode - 796 
+Brute Force 
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        for(int i = 0; i < s.length(); i++){
+            String rotated = s.substring(i) + s.substring(0, i);
+            if(rotated.equals(goal)){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+Time - O(N^2)
+Space - O(N)
+
+Optimal 
+
+Optimal 
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length() != goal.length()){
+            return false;
+        }
+
+        String doubleS = s + s;
+        return doubleS.contains(goal);
+
+    }
+}
+
+tc o(N^2)
+sc o(1)
+
+Question - 5
+Is Subsequence 
+Leetcode - 392 
+Optimal 
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        int first = 0;
+        int second = 0;
+
+        while (first < s.length() && second < t.length()) {
+            if (s.charAt(first) == t.charAt(second)) {
+                first++;
+            }
+            second++;
+        }
+        return first == s.length();
+    }
+}
+
+Time - O(N)
+Space - O(1) 
