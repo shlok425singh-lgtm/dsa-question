@@ -1,4 +1,7 @@
-Question 1:
+Question - 1
+Longest Consecutive Sequence 
+LeetCode - 128 
+Brute 
 class Solution {
     public int longestConsecutive(int[] nums) {
         int longest = 0;
@@ -27,10 +30,12 @@ class Solution {
         return longest;
     }
 }
-brute force
-tc O(n^3) o(1)
+Time - O(N^3)
+Space - O(1)
 
-  class Solution {
+Better
+Sorting 
+class Solution {
     public int longestConsecutive(int[] nums) {
         int n = nums.length;
         Arrays.sort(nums);
@@ -50,9 +55,12 @@ tc O(n^3) o(1)
         return longest;
     }
 }
-Better
-tc o(nlogn) sc o(1)
 
+Time - O(NLogN)
+Space - O(1)
+
+Optimal 
+Using Set
 class Solution {
     public int longestConsecutive(int[] nums) {
         int n = nums.length;
@@ -77,11 +85,15 @@ class Solution {
         return longest;
     }
 }
-Optimal
-  tc o(n) sc o(n)
 
-  Question 2.
-  class Solution {
+Time - O(N)
+Space - O(N)
+
+Question - 2
+Trapping Rain Water
+LeetCode - 42
+Using Prefix/Suffix 
+class Solution {
     public int trap(int[] height) {
         int n = height.length;
         int[] prefix = new int[n];
@@ -104,4 +116,6 @@ Optimal
         return waterlogged;
     }
 }
-tc o(n) sc o(n)
+
+Time - O(N)
+Space - O(N)
