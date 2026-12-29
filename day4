@@ -1,0 +1,190 @@
+Question - 1
+Reverse a LL 
+LeetCode - 206 
+
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while(curr != null) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+}
+Time - O(N)
+Space - O(1)
+
+Question - 2
+Middle of a LL 
+LeetCode - 876
+
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+}
+Time - O(N)
+Space - O(1)
+
+  Question - 3
+LinkedList Cycle - 1
+LeetCode - 141
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow == fast){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+Time - O(N)
+Space - O(1)
+
+  Question - 4
+LinkedList Cycle - II 
+LeetCode - 142 
+
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if(slow == fast){
+                slow = head;
+                while(slow != fast){
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
+}
+Time - O(N)
+Space - O(1)
+
+  Question - 5
+Delete Middle of LL
+LeetCode - 2095
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+
+        if(head == null || head.next == null){
+            return null;
+        }
+
+        ListNode slow = head;
+        ListNode fast = head;
+        ListNode prev = null;
+
+        while(fast != null && fast.next != null) {
+            fast = fast.next.next;
+            prev = slow;
+            slow = slow.next;
+        }
+        prev.next = slow.next;
+        return head;
+    }
+}
+Time - O(N)
+Space - O(1)
+
+  Question - 6
+Intersection of Two Linkedlist 
+LeetCode - 160
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode modiji = headA;
+        ListNode rahulBhai = headB;
+
+        while(modiji != rahulBhai) {
+            modiji = (modiji == null) ? headB : modiji.next;
+            rahulBhai = (rahulBhai == null) ? headA : rahulBhai.next;
+        }
+        return modiji;
+    }
+}
+Time - O(N)
+Space - O(1)
+
+  Question - 7
+Remove duplicates from the LL 
+LeetCode - 83
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+
+        if(head == null){
+            return null;
+        }
+
+        ListNode prev = head;
+        ListNode temp = head.next;
+
+        while (temp != null) {
+            if (temp.val == prev.val) {
+                temp = temp.next;
+                continue;
+            }
+        prev.next = temp;
+        prev = temp;
+        temp = temp.next;
+        }
+        prev.next = null;
+        return head;
+    }
+}
+Time - O(N)
+Space - O(1)
+
+  Question - 8
+Remove duplicates from the LL II
+LeetCode - 82
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        ListNode prev = dummy;
+        dummy.next = head;
+
+        while(head != null) {
+            if(head.next != null && head.val == head.next.val){
+                while(head.next != null && head.val == head.next.val){
+                    head = head.next;
+                }
+                prev.next = head.next;
+            } else {
+                prev = prev.next;
+            }
+            head = head.next;
+        }
+        return dummy.next;
+    }
+}
+Time - O(N)
+Space - O(1)
