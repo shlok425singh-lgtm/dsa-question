@@ -1,0 +1,221 @@
+Question 1:
+Leetcode 19:
+Remove nth node from end of list
+
+  class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+
+        ListNode slow = dummy;
+        ListNode fast = dummy;
+
+        for (int i = 0; i <= n; i++) {
+            fast = fast.next;
+        }
+
+        while (fast != null) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+        slow.next = slow.next.next;
+
+        return dummy.next;
+    }
+}
+Tc O(N)
+Sc O(1)
+
+  Question - 2
+Reverse a LL II 
+LeetCode - 92
+
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode leftPrev = dummy;
+        ListNode curr = head;
+
+        for(int i = 0; i < left - 1; i++) {
+            curr = curr.next;
+            leftPrev = leftPrev.next;
+        }
+        ListNode subListHead = curr;
+
+        ListNode prev = null;
+        for(int i = 0; i < right - left + 1; i++) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next; 
+        }
+        leftPrev.next = prev;
+        subListHead.next = curr;
+        return dummy.next;
+    }
+}
+
+Time -- O(N)
+Space -- O(1)
+
+  uestion - 3
+Merge two Sorted List 
+LeetCode - 21
+
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode tempList = new ListNode(-1);
+        ListNode curr = tempList;
+
+        while (list1 != null && list2 != null) {
+            if (list1.val < list2.val) {
+                curr.next = list1;
+                list1 = list1.next;
+            } else {
+                curr.next = list2;
+                list2 = list2.next;
+            }
+            curr = curr.next;
+        }
+
+        if (list1 != null) {
+            curr.next = list1;
+            list1 = list1.next;
+        }
+        if (list2 != null) {
+            curr.next = list2;
+            list2 = list2.next;
+        }
+        return tempList.next;
+    }
+}
+
+Time -- O(N)
+Space -- O(1)
+
+  Question - 4
+Add Two Numbers 
+LeetCode - 2 
+
+class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode result = new ListNode(0);
+        ListNode ptr = result;
+
+        int carry = 0;
+        while(l1 != null || l2 != null){
+            int sum = 0 + carry;
+            if(l1 != null){
+                sum = sum + l1.val;
+                l1 = l1.next;
+            }
+            if(l2 != null){
+                sum = sum + l2.val;
+                l2 = l2.next;
+            }
+            carry = sum / 10;
+            sum = sum % 10;
+            ptr.next = new ListNode(sum);
+            ptr = ptr.next;
+        }
+        if(carry == 1){
+            ptr.next = new ListNode(1);
+        }
+        return result.next;
+    }
+}
+
+Time -- O(N)
+Space -- O(1)
+
+Question - 5
+Palindrome of a LL 
+LeetCode - 234
+
+class Solution {
+
+    private static ListNode reverse(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+        while(curr != null){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
+    }
+
+    public boolean isPalindrome(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast.next != null && fast.next.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        ListNode secondHalf = reverse(slow.next);
+        ListNode first = head;
+        ListNode second = secondHalf;
+        boolean palindrome = true;
+
+        while(second != null) {
+            if(first.val != second.val){
+                palindrome = false;
+                break;
+            }
+            first = first.next;
+            second = second.next;
+        }
+        return palindrome;
+    }
+}
+
+Time -- O(N)
+Space -- O(1)
+
+  Question - 6
+Reorder List 
+LeetCode - 143
+
+class Solution {
+    public void reorderList(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast.next != null && fast.next.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        ListNode second = slow.next;
+        slow.next = null;
+
+        ListNode prev = null;
+        while(second != null) {
+            ListNode next = second.next;
+            second.next = prev;
+            prev = second;
+            second = next;
+        }
+        second = prev;
+
+        ListNode first = head;
+        while(second != null) {
+            ListNode temp1 = first.next;
+            ListNode temp2 = second.next;
+
+            first.next = second;
+            second.next = temp1;
+
+            first = temp1;
+            second = temp2;
+        }
+
+    }
+
+}
+
+Time -- O(N)
+Space -- O(1)
